@@ -108,7 +108,7 @@ export function SiteNav() {
               {[{ href: "/", label: "Home" }, ...pages].map((p, i) => (
                 <motion.li
                   key={p.href}
-                  initial={reduce ? false : { opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15 + i * 0.04, duration: 0.5, ease: easeOut }}
                 >

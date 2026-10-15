@@ -5,6 +5,7 @@ import { QuickFindProvider } from "@/components/quick-find";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { Intro } from "@/components/intro";
+import { MotionProvider } from "@/components/motion-provider";
 import "./globals.css";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only z-[90] rounded-full bg-gold px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
           Skip to content
         </a>
+        <MotionProvider>
         <SmoothScroll>
           <QuickFindProvider>
             <Intro />
@@ -42,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteFooter />
           </QuickFindProvider>
         </SmoothScroll>
+        </MotionProvider>
         <div className="grain" aria-hidden />
       </body>
     </html>

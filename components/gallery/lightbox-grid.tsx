@@ -43,7 +43,7 @@ export function LightboxGrid() {
           <motion.li
             key={g.src}
             className="mb-3 break-inside-avoid"
-            initial={reduce ? false : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: easeOut, delay: (i % 3) * 0.06 }}
