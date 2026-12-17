@@ -46,7 +46,8 @@ export function ContactForm() {
           </a>
           <button
             type="button"
-            onClick={() => navigator.clipboard.writeText(org.email).then(() => setCopied(true))}
+            onClick={() => navigator.clipboard.writeText(org.email).then(() => setCopied(true), () => setCopied(false))}
+            aria-live="polite"
             className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:text-text"
           >
             {copied ? <Check aria-hidden /> : <CopySimple aria-hidden />}
@@ -72,14 +73,14 @@ export function ContactForm() {
           <label className="text-sm font-medium">
             Name
             <input name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby="err-name" />
-            <span id="err-name" className="mt-1.5 block text-sm text-[#ff8a7a]">
+            <span id="err-name" role="status" className="mt-1.5 block text-sm text-[#ff8a7a]">
               {errors.name}
             </span>
           </label>
           <label className="text-sm font-medium">
             Email
             <input name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.email} aria-describedby="err-email" />
-            <span id="err-email" className="mt-1.5 block text-sm text-[#ff8a7a]">
+            <span id="err-email" role="status" className="mt-1.5 block text-sm text-[#ff8a7a]">
               {errors.email}
             </span>
           </label>
@@ -97,7 +98,7 @@ export function ContactForm() {
         <label className="text-sm font-medium">
           Message
           <textarea name="message" rows={5} className={field} aria-invalid={!!errors.message} aria-describedby="err-message" />
-          <span id="err-message" className="mt-1.5 block text-sm text-[#ff8a7a]">
+          <span id="err-message" role="status" className="mt-1.5 block text-sm text-[#ff8a7a]">
             {errors.message}
           </span>
         </label>
